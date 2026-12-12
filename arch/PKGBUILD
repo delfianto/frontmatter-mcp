@@ -5,6 +5,7 @@ pkgdesc='Markdown frontmatter editor and MCP server'
 arch=('x86_64')
 url='https://github.com/delfianto/frontmatter-mcp'
 license=('MIT')
+groups=('tc')
 depends=('glibc' 'libgcc')
 provides=("frontmatter-mcp-bin=$pkgver-$pkgrel")
 conflicts=('frontmatter-mcp-bin')
