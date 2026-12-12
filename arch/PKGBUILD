@@ -1,5 +1,5 @@
 pkgname=frontmatter-mcp
-pkgver=0.2.1
+pkgver=0.2.1.tc
 pkgrel=2
 pkgdesc='Markdown frontmatter editor and MCP server'
 arch=('x86_64')
