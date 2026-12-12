@@ -19,7 +19,7 @@ previous package, answer `y`. You can also build the package from the
 checksum-verified release archive with `makepkg -si`:
 
 ```sh
-git clone --branch arch-v0.2.1.tc-2 https://github.com/delfianto/frontmatter-mcp.git
+git clone --branch arch-v0.2.1-2 https://github.com/delfianto/frontmatter-mcp.git
 cd frontmatter-mcp/arch
 makepkg -si
 ```
