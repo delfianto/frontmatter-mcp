@@ -21,18 +21,31 @@ can be reached in MCP mode by name.
 
 ## Build & test
 
-```bash
-just build    # cargo build --release → target/release/frontmatter
-just test     # cargo test (43 tests, must stay green)
-just lint     # cargo clippy -- -D warnings
-just compress # build + upx-pack target/release/frontmatter in place
-just install  # compress + copy frontmatter into ~/.local/bin, link frontmatter-mcp
-just install --system   # same, into /usr/local/bin via sudo
-```
+Run commands from the repository root. Use `cargo check` for quick feedback.
 
-`just compress` requires `upx` on PATH. It's idempotent: `upx -t` checks
-whether the binary is already packed before invoking `upx --best --lzma`,
-so re-running `just install` without a source change doesn't error.
+| Task | Command |
+| --- | --- |
+| Build for development | `just build --debug` |
+| Run `frontmatter` in development | `just run` followed by program arguments |
+| Build with moderate optimization and incremental compilation | `just fast` |
+| Run the optimized local build | `cargo run --profile fast --bin frontmatter -- <args>` |
+| Build for distribution with UPX | `just build` |
+
+The optional `fast` profile skips LTO and UPX. It creates separate artifacts
+under `target/fast/`. Keep `just install` on the release build.
+
+Keep CPU and linker flags in Cargo configuration. Switching `RUSTFLAGS`
+between commands can force a rebuild. For slow builds, start with
+`cargo build --timings` and check `sccache --show-stats` when available.
+
+In the shared checkout, local dev and test builds use incremental compilation.
+The 20 GiB limit applies only to `sccache`. Weekly cleanup removes
+incremental state after 7 days without writes and other intermediates after
+30 days. Avoid routine `cargo clean` calls so the next build can reuse work.
+
+Use `just lint` for Clippy. The release recipe packs `target/release/frontmatter`
+with UPX. `just install` copies it to the user bin directory and sets up the
+`frontmatter-mcp` alias. `just install --system` selects the system bin directory.
 
 Always run `just test` after any change and confirm all 43 tests pass
 before considering a task done.
