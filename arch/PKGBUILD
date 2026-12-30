@@ -1,5 +1,5 @@
 pkgname=frontmatter-mcp
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc='Markdown frontmatter editor and MCP server'
 arch=('x86_64')
@@ -13,17 +13,17 @@ PKGDEST="$startdir/pkg"
 SRCDEST="$startdir/src"
 BUILDDIR="$startdir/src/build"
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('d0745cae2df7fc426acb7851b249dc932f56af1d301eb05cff165b1ba65f2b88')
+sha256sums=('d7f4945810614b30eba562b5e03573a0f00abd14c289ee23ae56649006c3bb48')
 
 build() {
     mkdir -p "$startdir/pkg"
     cd "$srcdir/$pkgname-$pkgver"
-    unset CFLAGS CXXFLAGS LDFLAGS RUSTFLAGS
     cargo build --release --locked
 }
 
 package() {
     cd "$srcdir/$pkgname-$pkgver"
     install -Dm0755 target/release/frontmatter "$pkgdir/usr/bin/frontmatter"
-    install -Dm0644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    ln -s frontmatter "$pkgdir/usr/bin/frontmatter-mcp"
+    install -Dm0644 LICENSE.md "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
