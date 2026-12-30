@@ -1,6 +1,6 @@
 pkgbase = frontmatter-mcp
 	pkgdesc = Markdown frontmatter editor and MCP server
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/delfianto/frontmatter-mcp
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = frontmatter-mcp
 	depends = libgcc
 	options = !strip
 	options = !debug
-	source = https://github.com/delfianto/frontmatter-mcp/releases/download/v0.2.1/frontmatter-mcp-0.2.1.tar.gz
-	sha256sums = d0745cae2df7fc426acb7851b249dc932f56af1d301eb05cff165b1ba65f2b88
+	source = https://github.com/delfianto/frontmatter-mcp/releases/download/v0.2.2/frontmatter-mcp-0.2.2.tar.gz
+	sha256sums = d7f4945810614b30eba562b5e03573a0f00abd14c289ee23ae56649006c3bb48
 
 pkgname = frontmatter-mcp
